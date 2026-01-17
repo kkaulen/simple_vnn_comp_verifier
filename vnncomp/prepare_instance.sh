@@ -4,7 +4,6 @@ TOOL_NAME=super-simple-vnncomp
 VERSION_STRING=v1
 
 TOOL_DIR=$(dirname $(dirname $(realpath $0)))
-source ${TOOL_DIR}/venv/bin/activate
 
 # check arguments
 if [ "$1" != ${VERSION_STRING} ]; then

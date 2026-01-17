@@ -25,6 +25,6 @@ rm $RESULTS_FILE
 export PYTHONPATH=${TOOL_DIR}
 
 # run the tool
-${TOOL_DIR}/venv/bin/python3 ${TOOL_DIR}/verify.py "$CATEGORY" "$ONNX_FILE" "$VNNLIB_FILE" "$RESULTS_FILE" "$TIMEOUT"
+python3 ${TOOL_DIR}/verify.py "$CATEGORY" "$ONNX_FILE" "$VNNLIB_FILE" "$RESULTS_FILE" "$TIMEOUT"
 EXIT_CODE=$?
 echo "exit code: ${EXIT_CODE}"

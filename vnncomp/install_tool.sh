@@ -9,9 +9,6 @@ fi
 echo "Installing $TOOL_NAME"
 TOOL_DIR=$(dirname $(dirname $(realpath $0)))
 
-python3 -m venv ${TOOL_DIR}/venv
-source ${TOOL_DIR}/venv/bin/activate
-
 pip install --upgrade pip
 pip3 install -r ${TOOL_DIR}/requirements.txt
 
