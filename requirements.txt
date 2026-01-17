@@ -1,0 +1,16 @@
+# Simple Neural Network Verifier Dependencies
+
+# PyTorch (install appropriate version for your system)
+torch>=1.11.0
+
+# ONNX and conversion tools
+onnx>=1.12.0
+onnxruntime>=1.12.0
+onnx2pytorch @ git+https://github.com/Verified-Intelligence/onnx2pytorch@fe7281b9b6c8c28f61e72b8f3b0e3181067c7399
+
+# auto_LiRPA for bound propagation
+auto-LiRPA @ git+https://github.com/Verified-Intelligence/auto_LiRPA.git
+
+# Utilities
+numpy>=1.20.0
+tqdm>=4.60.0
