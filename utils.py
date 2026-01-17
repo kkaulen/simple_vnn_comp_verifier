@@ -12,21 +12,35 @@ from typing import Optional
 import torch
 
 
-def write_result(results_file: str, result: str, counterexample: Optional[torch.Tensor] = None):
+def write_result(results_file: str, result: str, 
+                 counterexample: Optional[torch.Tensor] = None,
+                 adv_output: Optional[torch.Tensor] = None):
     """
-    Write verification result to the results file.
+    Write verification result to the results file in VNNCOMP format.
     
     Args:
         results_file: Path to the output file
         result: One of 'sat', 'unsat', or 'unknown'
-        counterexample: If result is 'sat', the adversarial input that violates the property
+        counterexample: If result is 'sat', the adversarial input [num_inputs]
+        adv_output: If result is 'sat', the model output [num_outputs]
     """
     with open(results_file, 'w') as f:
-        f.write(result + '\n')
+        f.write(result)
         if result == 'sat' and counterexample is not None:
-            # Write counterexample as comma-separated values
-            flat = counterexample.flatten().tolist()
-            f.write('(' + ', '.join(f'{x:.10f}' for x in flat) + ')\n')
+            f.write('\n(')
+            # Write inputs
+            flat_x = counterexample.flatten().detach().cpu().numpy()
+            for i, val in enumerate(flat_x):
+                f.write(f"(X_{i}  {val:.10f})\n")
+            
+            # Write outputs
+            if adv_output is not None:
+                flat_y = adv_output.flatten().detach().cpu().numpy()
+                for i, val in enumerate(flat_y):
+                    newline = '\n' if i > 0 else ''
+                    f.write(f"{newline}(Y_{i}  {val:.10f})")
+            f.write(')')
+        f.write('\n')
     print(f"Result written to {results_file}: {result}")
 
 

@@ -137,7 +137,7 @@ def verify_instance(onnx_file: str,
                 print("RESULT: sat (counterexample found)")
                 print("=" * 60)
                 if results_file: 
-                    write_result(results_file, 'sat', adv_input)
+                    write_result(results_file, 'sat', adv_input, adv_output)
                 timer.print_summary()
                 return 'sat', time.time() - start_time
             else:
