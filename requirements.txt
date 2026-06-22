@@ -9,7 +9,10 @@ onnxruntime>=1.12.0
 onnx2pytorch @ git+https://github.com/Verified-Intelligence/onnx2pytorch@fe7281b9b6c8c28f61e72b8f3b0e3181067c7399
 
 # auto_LiRPA for bound propagation
-auto-LiRPA @ git+https://github.com/Verified-Intelligence/auto_LiRPA.git
+auto-LiRPA @ git+https://github.com/Verified-Intelligence/auto_LiRPA.git@ca767f1d8c0a6b125a292ba165adb2319bbaf615
+
+# Official parser for VNN-LIB 2.0 compatibility support
+vnnlib>=1.0.2,<2
 
 # Utilities
 numpy>=1.20.0
